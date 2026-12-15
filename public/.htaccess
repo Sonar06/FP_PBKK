@@ -1,5 +1,6 @@
-# Disable directory browsing
+# Disable directory browsing and set default index
 Options -Indexes
+DirectoryIndex index.php
 
 # ----------------------------------------------------------------------
 # Rewrite engine
@@ -8,6 +9,9 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 	Options +FollowSymlinks
 	RewriteEngine On
+
+	# Ensure root URL routes to index.php (needed for Wasmer phpix)
+	RewriteRule ^$ index.php [L,QSA]
 
 	# Redirect trailing slashes for non-directories
 	RewriteCond %{REQUEST_FILENAME} !-d
