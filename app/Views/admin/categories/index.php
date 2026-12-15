@@ -27,7 +27,7 @@
                             <td><?= $i + 1 ?></td>
                             <td class="font-weight-bold"><?= esc($cat['name']) ?></td>
                             <td><code><?= esc($cat['slug']) ?></code></td>
-                            <td><?= esc($cat['description']) ?></td>
+                            <td><?= esc($cat['description'] ?? '-') ?></td>
                             <td>
                                 <a href="<?= base_url('admin/categories/edit/' . $cat['id']) ?>" class="btn btn-warning btn-sm">
                                     <i class="fas fa-edit"></i>
