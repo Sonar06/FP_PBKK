@@ -7,7 +7,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 // Halaman Frontend (Customer)
-$routes->get('/', 'Home::index');
+$routes->get('/beranda', 'Home::index');
 $routes->get('menu', 'Home::menu');
 $routes->get('kontak', 'Home::kontak');
 $routes->get('penawaran', 'Home::penawaran');
