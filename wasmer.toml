@@ -1,12 +1,24 @@
+[package]
+name = "fp-pbkk-sonar06"
+version = "0.1.0"
+description = "CodeIgniter 4 web application on Wasmer"
+
 [dependencies]
 "php/php" = "^8.2"
 
 [[module]]
 name = "php"
-source = "php/php@..."
+source = "php/php"
 entrypoint = "php"
 
 [command.run]
 module = "php"
 runner = "https://webc.org/runner/wasi"
-annotations = { wasi = { env = [], mapped-dirs = [] } }
+annotations = { wasi = { env = [
+  "CI_ENVIRONMENT=development",
+], mapped-dirs = [
+  "app",
+  "public",
+  "vendor",
+  "writable",
+] } }
