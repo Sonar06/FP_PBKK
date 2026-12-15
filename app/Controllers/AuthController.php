@@ -75,7 +75,6 @@ class AuthController extends BaseController
         $rules = [
             'name'     => 'required|min_length[3]|max_length[100]',
             'email'    => 'required|valid_email|is_unique[users.email]',
-            'phone'    => 'permit_empty|min_length[8]|max_length[20]',
             'password' => 'required|min_length[6]',
         ];
 
@@ -114,7 +113,6 @@ class AuthController extends BaseController
         $this->userModel->insert([
             'name'     => trim((string) $this->request->getPost('name')),
             'email'    => trim((string) $this->request->getPost('email')),
-            'phone'    => trim((string) $this->request->getPost('phone')),
             'password' => password_hash((string) $this->request->getPost('password'), PASSWORD_DEFAULT),
             'role'     => 'customer',
         ]);
