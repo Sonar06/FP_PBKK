@@ -195,8 +195,9 @@
     <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-2">
         <div class="container">
             <a class="navbar-brand" href="<?= site_url('/') ?>">
-                <span class="brand-sub">KEDAI TERAS</span>
-                <span class="brand-main">NYA'I</span>
+                <img width="299" height="156" src="<?= base_url('assets/img/logo.png') ?>" alt="Logo Teras Nya'i" class="d-inline-block align-text-top me-2">
+                <!-- <span class="brand-sub">KEDAI TERAS</span>
+                <span class="brand-main">NYA'I</span> -->
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
