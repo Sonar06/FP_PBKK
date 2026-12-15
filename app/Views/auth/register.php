@@ -28,7 +28,7 @@
             <div class="col-md-6 col-lg-5">
                 <div class="card border-0 shadow-sm rounded-4 p-4">
                     <div class="text-center mb-4">
-                        <a href="<?= base_url('/') ?>" class="text-decoration-none">
+                        <a href="<?= site_url('/') ?>" class="text-decoration-none">
                             <small class="d-block fw-bold text-dark" style="letter-spacing: 0.12em; font-size: 0.65rem;">KEDAI TERAS</small>
                             <span class="fs-2 fw-extrabold" style="color: #D6006E;">NYA'I</span>
                         </a>
