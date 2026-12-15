@@ -1,11 +1,11 @@
 # Laporan Aplikasi Web: Kedai Teras Nya'i
 
-**URL Produksi:** https://fp-pbkk-1.wasmer.app/  
-**Framework:** CodeIgniter 4 (`codeigniter4/framework ^4.7`)  
-**Bahasa Pemrograman:** PHP (`^8.3`)  
-**Database:** MySQL (`MySQLi`)  
+**URL aplikasi:** https://fp-pbkk-1.wasmer.app/  
+**Framework:** CodeIgniter 4  
+**Bahasa Pemrograman:** PHP  
+**Database:** MySQL   
 **Platform Deployment:** Wasmer Edge 
-
+**Source Code:** https://github.com/Sonar06/FP_PBKK 
 ---
 
 ## 1. Deskripsi Umum
