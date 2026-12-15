@@ -19,7 +19,7 @@
             </p>
 
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <a href="#menu-terlaris" class="btn btn-magenta me-2">Lihat Menu</a>
+                <a href="<?= base_url('menu') ?>" class="btn btn-magenta me-2">Lihat Menu</a>
                 <span class="small text-white me-1">Atau pesan via marketplace</span>
                 <a href="#" class="btn-mp-shopee">ShopeeFood</a>
                 <a href="#" class="btn-mp-gofood">GoFood</a>
@@ -54,7 +54,7 @@
                     </p>
                 </div>
 
-                <a href="#menu-terlaris" class="btn btn-outline-magenta">Lihat Menu</a>
+                <a href="<?= base_url('menu') ?>" class="btn btn-outline-magenta">Lihat Menu</a>
             </div>
 
             <div class="col-lg-6">
