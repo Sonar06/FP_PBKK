@@ -16,7 +16,7 @@ class App extends BaseConfig
      *
      * E.g., http://example.com/
      */
-    public string $baseURL = 'https://fp-pbkk-sonar06.wasmer.app/';
+    public string $baseURL = 'https://fp-pbkk-1.wasmer.app/';
     // public string $baseURL = 'http://localhost:8080/';
 
     /**
