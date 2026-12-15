@@ -11,14 +11,18 @@ name = "php"
 source = "php/php"
 entrypoint = "php"
 
+[fs]
+"/app" = "."
+
 [command.run]
 module = "php"
 runner = "https://webc.org/runner/wasi"
 annotations = { wasi = { env = [
   "CI_ENVIRONMENT=development",
-], mapped-dirs = [
-  "app",
-  "public",
-  "vendor",
-  "writable",
+], main-args = [
+  "-t",
+  "/app/public",
+  "-S",
+  "0.0.0.0:8080",
+  "/app/router.php",
 ] } }
