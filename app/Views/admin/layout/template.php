@@ -87,7 +87,7 @@
             <hr class="sidebar-divider d-none d-md-block">
 
             <li class="nav-item">
-                <a class="nav-link" href="<?= site_url('/') ?>" target="_blank">
+                <a class="nav-link" href="<?= site_url('beranda') ?>" target="_blank">
                     <i class="fas fa-fw fa-external-link-alt"></i>
                     <span>Lihat Website</span>
                 </a>

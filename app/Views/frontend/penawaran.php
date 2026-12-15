@@ -26,7 +26,7 @@
                     <span class="badge bg-success mb-3 align-self-start">ONLINE DELIVERY</span>
                     <h4 class="fw-bold">Diskon Marketplace</h4>
                     <p class="small text-secondary flex-grow-1">Dapatkan potongan ongkir dan voucher khusus pemesanan melalui ShopeeFood, GoFood, dan GrabFood.</p>
-                    <a href="<?= site_url('/') ?>" class="btn btn-outline-magenta btn-sm mt-2">Pesan Online</a>
+                    <a href="<?= site_url('beranda') ?>" class="btn btn-outline-magenta btn-sm mt-2">Pesan Online</a>
                 </div>
             </div>
 

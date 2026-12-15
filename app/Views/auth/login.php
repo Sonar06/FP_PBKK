@@ -28,7 +28,7 @@
             <div class="col-md-5 col-lg-4">
                 <div class="card border-0 shadow-sm rounded-4 p-4">
                     <div class="text-center mb-4">
-                        <a href="<?= site_url('/') ?>" class="text-decoration-none">
+                        <a href="<?= site_url('beranda') ?>" class="text-decoration-none">
                             <small class="d-block fw-bold text-dark" style="letter-spacing: 0.12em; font-size: 0.65rem;">KEDAI TERAS</small>
                             <span class="fs-2 fw-extrabold" style="color: #D6006E;">NYA'I</span>
                         </a>
@@ -59,7 +59,7 @@
                     <div class="text-center small">
                         Belum punya akun? <a href="<?= base_url('register') ?>" class="fw-semibold text-decoration-none" style="color: #D6006E;">Daftar di sini</a>
                         <div class="mt-2">
-                            <a href="<?= site_url('/') ?>" class="text-muted text-decoration-none">&larr; Kembali ke Beranda</a>
+                            <a href="<?= site_url('beranda') ?>" class="text-muted text-decoration-none">&larr; Kembali ke Beranda</a>
                         </div>
                     </div>
                 </div>

@@ -194,7 +194,7 @@
 
     <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-2">
         <div class="container">
-            <a class="navbar-brand" href="<?= site_url('/') ?>">
+            <a class="navbar-brand" href="<?= site_url('beranda') ?>">
                 <span class="brand-sub">KEDAI TERAS</span>
                 <span class="brand-main">NYA'I</span>
             </a>
@@ -206,7 +206,7 @@
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav mx-auto gap-lg-2">
                     <li class="nav-item">
-                        <a class="nav-link <?= $uri === '' ? 'active' : '' ?>" href="<?= site_url('/') ?>">Beranda</a>
+                        <a class="nav-link <?= $uri === '' ? 'active' : '' ?>" href="<?= site_url('beranda') ?>">Beranda</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link <?= $uri === 'menu' ? 'active' : '' ?>" href="<?= base_url('menu') ?>">Menu</a>
@@ -291,7 +291,7 @@
             <div class="row gy-4">
                 <div class="col-lg-3 col-md-4">
                     <h5 class="fw-bold mb-3">Menu</h5>
-                    <a href="<?= site_url('/') ?>" class="footer-link">Beranda</a>
+                    <a href="<?= site_url('beranda') ?>" class="footer-link">Beranda</a>
                     <a href="<?= base_url('menu') ?>" class="footer-link">Menu</a>
                     <a href="<?= base_url('kontak') ?>" class="footer-link">Kontak</a>
                     <a href="<?= base_url('penawaran') ?>" class="footer-link">Penawaran</a>

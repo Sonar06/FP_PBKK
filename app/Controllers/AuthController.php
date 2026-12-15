@@ -133,7 +133,7 @@ class AuthController extends BaseController
             'isLoggedIn',
         ]);
 
-        return redirect()->to(site_url('/'))
+        return redirect()->to(site_url('beranda'))
             ->with('success', 'Anda telah berhasil logout.');
     }
 
