@@ -1,0 +1,12 @@
+[dependencies]
+"php/php" = "^8.2"
+
+[[module]]
+name = "php"
+source = "php/php@..."
+entrypoint = "php"
+
+[command.run]
+module = "php"
+runner = "https://webc.org/runner/wasi"
+annotations = { wasi = { env = [], mapped-dirs = [] } }
