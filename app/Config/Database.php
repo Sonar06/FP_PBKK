@@ -26,10 +26,10 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'localhost',
-        'username'     => '',
+        'hostname'     => '127.0.0.1',
+        'username'     => 'root',
         'password'     => '',
-        'database'     => '',
+        'database'     => 'terasnyai',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,
@@ -194,9 +194,12 @@ class Database extends Config
     {
         parent::__construct();
 
-        // Ensure that we always set the database group to 'tests' if
-        // we are currently running an automated test suite, so that
-        // we don't overwrite live data on accident.
+        $this->default['hostname'] = env('database.default.hostname', env('DB_HOST', $this->default['hostname']));
+        $this->default['database'] = env('database.default.database', env('DB_NAME', $this->default['database']));
+        $this->default['username'] = env('database.default.username', env('DB_USERNAME', $this->default['username']));
+        $this->default['password'] = env('database.default.password', env('DB_PASSWORD', $this->default['password']));
+        $this->default['port']     = (int) env('database.default.port', env('DB_PORT', $this->default['port']));
+
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
         }
