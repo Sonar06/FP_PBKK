@@ -8,7 +8,7 @@ NRP:5025241215
 **Framework:** CodeIgniter 4  
 **Bahasa Pemrograman:** PHP  
 **Database:** MySQL   
-**Platform Deployment:** Wasmer Edge 
+**Platform Deployment:** Wasmer Edge  
 **Source Code:** https://github.com/Sonar06/FP_PBKK 
 ---
 
