@@ -126,10 +126,10 @@
                             </span>
                         </div>
 
-                        <form action="<?= base_url('cart/checkout-wa') ?>" method="post" class="m-0">
+                        <form action="<?= base_url('cart/checkout-wa') ?>" method="post" class="m-0" target="_blank">
                             <?= csrf_field() ?>
                             <button type="submit" class="btn btn-magenta w-100 py-2">
-                                <i class="bi bi-whatsapp me-1" target="_blank"></i> Kirim Pesanan ke WhatsApp
+                                <i class="bi bi-whatsapp me-1"></i> Kirim Pesanan ke WhatsApp
                             </button>
                         </form>
                     </div>
