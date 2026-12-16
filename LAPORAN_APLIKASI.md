@@ -29,10 +29,12 @@ Struktur utama proyek berada pada direktori `app/` dan `public/`:
   - `ProductController.php`: Pengelolaan tampilan produk publik.
   - `CartController.php`: Manajemen keranjang belanja berbasis session (`index`, `add`, `update`, `remove`, `clear`, `checkoutWa`) dengan validasi stok dan status ketersediaan menu.
   - `AuthController.php`: Proses `login`, `authenticate`, `register`, `store`, dan `logout` menggunakan `password_hash()` dan `password_verify()`.
-  - `Admin/DashboardController.php`: Halaman utama panel admin/operasional.
-  - `Admin/ProductController.php`: CRUD menu/produk, galeri gambar, dan pembaruan stok.
-  - `Admin/CategoryController.php`: CRUD kategori menu (khusus `admin`).
-  - `Admin/UserController.php`: Manajemen pengguna dan perubahan role (khusus `admin`).
+  - `Admin/DashboardController.php`: Halaman utama panel admin/operasional dan export laporan PDF (`exportPdf`).
+  - `Admin/ProductController.php`: CRUD menu/produk, galeri gambar, pembaruan stok, dan export laporan PDF (`exportPdf`).
+  - `Admin/CategoryController.php`: CRUD kategori menu dan export laporan PDF (`exportPdf`, khusus `admin`).
+  - `Admin/UserController.php`: Manajemen pengguna, perubahan role, dan export laporan PDF (`exportPdf`, khusus `admin`).
+- **`app/Libraries/`**
+  - `PdfGenerator.php`: Helper pembungkus `dompdf/dompdf` untuk merender view menjadi response PDF serta menghasilkan grafik area/line SVG (`buildAreaChartDataUri`).
 - **`app/Filters/`**
   - `AuthFilter.php`: Middleware/filter untuk memeriksa status login (`isLoggedIn`) serta otorisasi berdasarkan role (`admin`, `karyawan`, `customer`).
 - **`app/Models/`**
@@ -40,7 +42,7 @@ Struktur utama proyek berada pada direktori `app/` dan `public/`:
 - **`app/Views/`**
   - `frontend/`: Tampilan publik (`layouts/main.php`, `home.php`, `menu.php`, `cart.php`, `kontak.php`, `penawaran.php`, `catering.php`, `cerita_nyai.php`, `crew_outlet.php`).
   - `auth/`: Halaman `login.php` dan `register.php`.
-  - `admin/`: Template SB Admin 2 (`layout/template.php`), `dashboard.php`, serta CRUD `categories/`, `products/`, dan `users/`.
+  - `admin/`: Template SB Admin 2 (`layout/template.php`), `dashboard.php`, CRUD `categories/`, `products/`, `users/`, serta template laporan PDF `pdf/` (`layout.php`, `dashboard.php`, `products.php`, `categories.php`, `users.php`).
 - **`public/`**
   - Front controller `index.php`, konfigurasi rewrite `.htaccess`, serta aset statis (`assetsss/img/logo.png`, dll.).
 
@@ -64,10 +66,13 @@ Aplikasi menggunakan **Role-Based Access Control** dengan 3 peran pada tabel `us
 - **`admin`**: Memiliki akses penuh ke seluruh panel `/admin`, termasuk CRUD kategori (`categories`), hapus produk/galeri, dan manajemen pengguna (`users`).
 
 ### C. Panel Admin & Operasional (`/admin`)
-- **Dashboard (`/admin/dashboard`)**: Ringkasan data operasional kedai.
+- **Dashboard (`/admin/dashboard`)**: Ringkasan data operasional kedai, grafik pendapatan & porsi terjual bulanan, serta peringatan stok menipis/habis.
 - **Manajemen Produk (`/admin/products`)**: Tambah, ubah, hapus produk, atur status tampil di beranda (`is_featured`), ketersediaan (`is_available`), stok (`stock`), serta unggah/hapus foto galeri.
 - **Manajemen Kategori (`/admin/categories`)**: Tambah, ubah, dan hapus kategori produk.
 - **Manajemen Pengguna (`/admin/users`)**: Melihat daftar akun, mengubah role (`admin` / `karyawan` / `customer`), dan menghapus pengguna.
+- **Laporan PDF (`dompdf/dompdf`)**:
+  - Tombol **Export PDF** pada Dashboard (`/admin/dashboard/pdf`, mendukung `?bulan=1..12`), Produk (`/admin/products/pdf`), Kategori (`/admin/categories/pdf`), dan Pengguna (`/admin/users/pdf`).
+  - Kop laporan menggunakan logo resmi Kedai Teras Nya'i (`public/assets/img/logo.png`), mendukung filter aktif (`kategori`, `role`, `q`), serta dilengkapi grafik area/line bulanan & harian pada laporan PDF Dashboard.
 
 ---
 
@@ -144,3 +149,6 @@ Aplikasi dideploy ke Wasmer Edge menggunakan runtime PHP dengan konfigurasi beri
 
 #### Manajemen Pengguna — Khusus Admin (`/admin/users`)
 ![Manajemen Pengguna](public/assets/screenshoot/admin_users.png)
+
+#### Generate PDF
+![Hasil PDF](public/assets/screenshoot/hasil_PDF.png)
