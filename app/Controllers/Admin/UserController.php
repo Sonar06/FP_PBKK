@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Libraries\PdfGenerator;
 use App\Models\UserModel;
 
 class UserController extends BaseController
@@ -38,6 +39,44 @@ class UserController extends BaseController
             'keyword'    => $keyword,
             'activeRole' => $role,
         ]);
+    }
+
+    public function exportPdf()
+    {
+        $keyword  = $this->request->getGet('q');
+        $role     = $this->request->getGet('role');
+        $download = (bool) $this->request->getGet('download');
+
+        $builder = $this->userModel;
+
+        if (! empty($role)) {
+            $builder = $builder->where('role', $role);
+        }
+
+        if (! empty($keyword)) {
+            $builder = $builder->groupStart()
+                ->like('name', $keyword)
+                ->orLike('email', $keyword)
+                ->groupEnd();
+        }
+
+        $users = $builder->orderBy('id', 'DESC')->findAll();
+
+        $filters = [];
+        if (! empty($role)) {
+            $filters[] = 'Role: ' . strtoupper($role);
+        }
+        if (! empty($keyword)) {
+            $filters[] = 'Pencarian: "' . $keyword . '"';
+        }
+
+        return PdfGenerator::render('admin/pdf/users', [
+            'reportTitle'   => 'Laporan Data Pengguna & Role',
+            'filterSummary' => ! empty($filters) ? 'Filter aktif — ' . implode(' | ', $filters) : 'Semua Role & Pengguna',
+            'printedAt'     => date('d/m/Y H:i'),
+            'printedBy'     => session()->get('name') ?? 'Admin',
+            'users'         => $users,
+        ], 'laporan-pengguna-' . date('Ymd-His') . '.pdf', 'A4', 'portrait', $download);
     }
 
     public function updateRole(int $id)

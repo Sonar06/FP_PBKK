@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Libraries\PdfGenerator;
 use App\Models\CategoryModel;
 
 class CategoryController extends BaseController
@@ -20,6 +21,20 @@ class CategoryController extends BaseController
             'title'      => 'Kelola Kategori Menu',
             'categories' => $this->categoryModel->orderBy('id', 'DESC')->findAll(),
         ]);
+    }
+
+    public function exportPdf()
+    {
+        $download   = (bool) $this->request->getGet('download');
+        $categories = $this->categoryModel->orderBy('id', 'DESC')->findAll();
+
+        return PdfGenerator::render('admin/pdf/categories', [
+            'reportTitle'   => 'Laporan Data Kategori Menu',
+            'filterSummary' => 'Seluruh kategori menu yang terdaftar',
+            'printedAt'     => date('d/m/Y H:i'),
+            'printedBy'     => session()->get('name') ?? 'Admin',
+            'categories'    => $categories,
+        ], 'laporan-kategori-' . date('Ymd-His') . '.pdf', 'A4', 'portrait', $download);
     }
 
     public function create()

@@ -4,9 +4,14 @@
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Dashboard</h1>
-    <span class="badge badge-light border px-3 py-2 text-gray-700">
-        Tahun <?= date('Y') ?> &bull; <?= (int) ($totalOrders ?? 0) ?> Pesanan
-    </span>
+    <div class="d-flex align-items-center">
+        <a href="<?= base_url('admin/dashboard/pdf') ?>" target="_blank" class="btn btn-sm btn-outline-danger shadow-sm mr-2">
+            <i class="fas fa-file-pdf fa-sm mr-1"></i> Export PDF
+        </a>
+        <span class="badge badge-light border px-3 py-2 text-gray-700">
+            Tahun <?= date('Y') ?> &bull; <?= (int) ($totalOrders ?? 0) ?> Pesanan
+        </span>
+    </div>
 </div>
 
 <!-- Kartu Ringkasan -->

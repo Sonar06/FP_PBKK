@@ -36,9 +36,11 @@ $routes->post('logout', 'AuthController::logout');
 $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'auth:admin'], static function ($routes) {
     $routes->get('/', 'DashboardController::index');
     $routes->get('dashboard', 'DashboardController::index');
+    $routes->get('dashboard/pdf', 'DashboardController::exportPdf');
 
     // CRUD Kategori
     $routes->get('categories', 'CategoryController::index');
+    $routes->get('categories/pdf', 'CategoryController::exportPdf');
     $routes->get('categories/create', 'CategoryController::create');
     $routes->post('categories/store', 'CategoryController::store');
     $routes->get('categories/edit/(:num)', 'CategoryController::edit/$1');
@@ -47,6 +49,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'au
 
     // CRUD Produk / Menu
     $routes->get('products', 'ProductController::index');
+    $routes->get('products/pdf', 'ProductController::exportPdf');
     $routes->get('products/create', 'ProductController::create');
     $routes->post('products/store', 'ProductController::store');
     $routes->get('products/edit/(:num)', 'ProductController::edit/$1');
@@ -59,9 +62,11 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'au
 $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'auth:admin,karyawan'], static function ($routes) {
     $routes->get('/', 'DashboardController::index');
     $routes->get('dashboard', 'DashboardController::index');
+    $routes->get('dashboard/pdf', 'DashboardController::exportPdf');
 
     // Lihat & Kelola Produk + Stok (Admin & Karyawan)
     $routes->get('products', 'ProductController::index');
+    $routes->get('products/pdf', 'ProductController::exportPdf');
     $routes->get('products/create', 'ProductController::create');
     $routes->post('products/store', 'ProductController::store');
     $routes->get('products/edit/(:num)', 'ProductController::edit/$1');
@@ -84,6 +89,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'au
 
         // Manajemen Pengguna & Ubah Status/Role
         $routes->get('users', 'UserController::index');
+        $routes->get('users/pdf', 'UserController::exportPdf');
         $routes->post('users/update-role/(:num)', 'UserController::updateRole/$1');
         $routes->post('users/delete/(:num)', 'UserController::delete/$1');
     });

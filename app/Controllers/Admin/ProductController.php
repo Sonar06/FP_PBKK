@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Libraries\PdfGenerator;
 use App\Models\CategoryModel;
 use App\Models\ProductImageModel;
 use App\Models\ProductModel;
@@ -32,6 +33,31 @@ class ProductController extends BaseController
             'activeCategory' => $categorySlug,
             'keyword'        => $keyword,
         ]);
+    }
+
+    public function exportPdf()
+    {
+        $categorySlug = $this->request->getGet('kategori');
+        $keyword      = $this->request->getGet('q');
+        $download     = (bool) $this->request->getGet('download');
+
+        $products = $this->productModel->getProductsWithCategory($categorySlug, $keyword);
+
+        $filters = [];
+        if (! empty($categorySlug)) {
+            $filters[] = 'Kategori: ' . $categorySlug;
+        }
+        if (! empty($keyword)) {
+            $filters[] = 'Pencarian: "' . $keyword . '"';
+        }
+
+        return PdfGenerator::render('admin/pdf/products', [
+            'reportTitle'   => 'Laporan Data Produk & Stok Menu',
+            'filterSummary' => ! empty($filters) ? 'Filter aktif — ' . implode(' | ', $filters) : 'Semua Kategori & Menu',
+            'printedAt'     => date('d/m/Y H:i'),
+            'printedBy'     => session()->get('name') ?? 'Admin',
+            'products'      => $products,
+        ], 'laporan-produk-' . date('Ymd-His') . '.pdf', 'A4', 'portrait', $download);
     }
 
     public function create(): string

@@ -4,6 +4,16 @@
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Manajemen Pengguna &amp; Role</h1>
+    <?php
+        $userPdfQuery = http_build_query(array_filter([
+            'role' => $activeRole ?? '',
+            'q'    => $keyword ?? '',
+        ]));
+        $userPdfUrl = base_url('admin/users/pdf') . ($userPdfQuery ? '?' . $userPdfQuery : '');
+    ?>
+    <a href="<?= $userPdfUrl ?>" target="_blank" class="btn btn-sm btn-outline-danger shadow-sm">
+        <i class="fas fa-file-pdf fa-sm mr-1"></i> Export PDF
+    </a>
 </div>
 
 <div class="card shadow mb-4">
