@@ -1,14 +1,13 @@
 # Laporan Aplikasi Web: Kedai Teras Nya'i
 
-Nama: Khairan Cherokee Musthofa
-
-NRP:5025241215
+**Nama: Khairan Cherokee Musthofa** 
+**NRP:5025241215**
 
 **URL aplikasi:** https://fp-pbkk-1.wasmer.app/  
 **Framework:** CodeIgniter 4  
 **Bahasa Pemrograman:** PHP  
 **Database:** MySQL   
-**Platform Deployment:** Wasmer Edge 
+**Platform Deployment:** Wasmer Edge  
 **Source Code:** https://github.com/Sonar06/FP_PBKK 
 ---
 
