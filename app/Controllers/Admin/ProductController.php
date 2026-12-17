@@ -74,7 +74,7 @@ class ProductController extends BaseController
             'category_id' => 'required|is_not_unique[categories.id]',
             'name'        => 'required|min_length[2]|max_length[150]',
             'price'       => 'required|numeric|greater_than_equal_to[0]',
-            'stock'       => 'required|integer|greater_than_equal_to[0]',
+            'stock'       => 'permit_empty|integer|greater_than_equal_to[0]',
             'thumbnail'   => 'permit_empty|is_image[thumbnail]|max_size[thumbnail,2048]',
         ];
 
@@ -87,7 +87,10 @@ class ProductController extends BaseController
         }
 
         $name          = trim((string) $this->request->getPost('name'));
-        $stock         = max(0, (int) $this->request->getPost('stock'));
+        $stockInput    = $this->request->getPost('stock');
+        $stock         = ($stockInput !== null && $stockInput !== '')
+            ? max(0, (int) $stockInput)
+            : (int) $product['stock'];
         $thumbnailName = null;
 
         $thumbnailFile = $this->request->getFile('thumbnail');
@@ -147,7 +150,7 @@ class ProductController extends BaseController
             'category_id' => 'required|is_not_unique[categories.id]',
             'name'        => 'required|min_length[2]|max_length[150]',
             'price'       => 'required|numeric|greater_than_equal_to[0]',
-            'stock'       => 'required|integer|greater_than_equal_to[0]',
+            'stock'       => 'permit_empty|integer|greater_than_equal_to[0]',
             'thumbnail'   => 'permit_empty|is_image[thumbnail]|max_size[thumbnail,2048]',
         ];
 
@@ -160,7 +163,10 @@ class ProductController extends BaseController
         }
 
         $name          = trim((string) $this->request->getPost('name'));
-        $stock         = max(0, (int) $this->request->getPost('stock'));
+        $stockInput    = $this->request->getPost('stock');
+        $stock         = ($stockInput !== null && $stockInput !== '')
+            ? max(0, (int) $stockInput)
+            : (int) $product['stock'];
         $thumbnailName = $product['thumbnail'];
 
         $thumbnailFile = $this->request->getFile('thumbnail');
